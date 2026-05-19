@@ -1,0 +1,1 @@
+{"version":3,"file":"create-subscription.dto.js","sourceRoot":"","sources":["../../../../src/modules/payments/dto/create-subscription.dto.ts"],"names":[],"mappings":";;;;;;;;;;;;AAAA,qDAAqD;AAErD,MAAa,qBAAqB;CAMjC;AAND,sDAMC;AADC;IAJC,IAAA,4BAAU,GAAE;IACZ,IAAA,wBAAM,EAAC,CAAC,MAAM,EAAE,WAAW,EAAE,YAAY,CAAC,EAAE;QAC3C,OAAO,EAAE,wDAAwD;KAClE,CAAC;;uDACe"}

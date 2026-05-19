@@ -1,0 +1,468 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id                    String                 @id @default(uuid())
+  email                 String                 @unique
+  passwordHash          String
+  name                  String
+  role                  String                 @default("STUDENT")
+  avatar                String?
+  bio                   String?
+  phone                 String?
+  isVerified            Boolean                @default(false)
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
+  
+  tutorProfile          TutorProfile?
+  sessions              Session[]
+  bookings              Booking[]              @relation("StudentBookings")
+  participants          Participant[]
+  messages              Message[]
+  reviews               Review[]
+  favorites             Favorite[]
+  enrollments           Enrollment[]
+  lessonProgresses      LessonProgress[]
+  quizSubmissions       QuizSubmission[]
+  assignmentSubmissions AssignmentSubmission[]
+  certificates          Certificate[]
+  notifications         Notification[]
+  transactions          Transaction[]
+  subscriptions         Subscription[]
+  invoices              Invoice[]
+  auditLogs             AuditLog[]
+  studentDisputes       Dispute[]              @relation("StudentDisputes")
+  resolvedDisputes      Dispute[]              @relation("ResolvedDisputes")
+
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  id        String   @id @default(uuid())
+  email     String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@unique([email, token])
+  @@map("verification_tokens")
+}
+
+model TutorProfile {
+  id             String    @id @default(uuid())
+  userId         String    @unique
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  headline       String?
+  bio            String?
+  hourlyRate     Decimal?
+  skills         String    @default("")
+  languages      String    @default("")
+  experience     String    @default("")
+  certifications String    @default("")
+  videoUrl       String?
+  rating         Float     @default(5.0)
+  reviewCount    Int       @default(0)
+  isApproved     Boolean   @default(false)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  
+  courses        Course[]
+  bookings       Booking[] @relation("TutorBookings")
+  reviews        Review[]
+  favorites      Favorite[]
+  availabilities TutorAvailability[]
+  payouts        Payout[]
+  subscriptions  Subscription[]
+
+  @@map("tutor_profiles")
+}
+
+model Course {
+  id          String   @id @default(uuid())
+  tutorId     String
+  tutor       TutorProfile @relation(fields: [tutorId], references: [id], onDelete: Cascade)
+  title       String
+  description String
+  price       Decimal
+  isPublished Boolean  @default(false)
+  type        String   @default("RECORDED") // "RECORDED", "COHORT", "MENTORSHIP"
+  imageUrl    String?  // mock course thumbnail URL
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  chapters     Chapter[]
+  enrollments  Enrollment[]
+  certificates Certificate[]
+  quizzes      Quiz[]
+  assignments  Assignment[]
+  transactions Transaction[]
+
+  @@map("courses")
+}
+
+model Chapter {
+  id        String   @id @default(uuid())
+  courseId  String
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title     String
+  sortOrder Int
+  lessons   Lesson[]
+
+  @@map("chapters")
+}
+
+model Lesson {
+  id        String           @id @default(uuid())
+  chapterId String
+  chapter   Chapter          @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  title     String
+  videoUrl  String?
+  content   String?
+  sortOrder Int
+  
+  resources  Resource[]
+  progresses LessonProgress[]
+
+  @@map("lessons")
+}
+
+model Enrollment {
+  id          String   @id @default(uuid())
+  studentId   String
+  student     User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  courseId    String
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  progress    Float    @default(0.0) // percentage 0-100
+  completed   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([studentId, courseId])
+  @@map("enrollments")
+}
+
+model LessonProgress {
+  id          String   @id @default(uuid())
+  studentId   String
+  student     User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  lessonId    String
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  completed   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  @@unique([studentId, lessonId])
+  @@map("lesson_progresses")
+}
+
+model Resource {
+  id        String   @id @default(uuid())
+  lessonId  String
+  lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  title     String
+  fileUrl   String
+  fileSize  String   @default("0KB")
+
+  @@map("resources")
+}
+
+model Quiz {
+  id          String         @id @default(uuid())
+  courseId    String
+  course      Course         @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  
+  questions   QuizQuestion[]
+  submissions QuizSubmission[]
+
+  @@map("quizzes")
+}
+
+model QuizQuestion {
+  id                 String   @id @default(uuid())
+  quizId             String
+  quiz               Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  questionText       String
+  options            String   // Semicolon-separated values: "Option A;Option B;Option C"
+  correctOptionIndex Int
+
+  @@map("quiz_questions")
+}
+
+model QuizSubmission {
+  id        String   @id @default(uuid())
+  studentId String
+  student   User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  quizId    String
+  quiz      Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  score     Int
+  passed    Boolean
+  createdAt DateTime @default(now())
+
+  @@map("quiz_submissions")
+}
+
+model Assignment {
+  id           String                 @id @default(uuid())
+  courseId     String
+  course       Course                 @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title        String
+  description  String
+  instructions String?
+  maxScore     Int                    @default(100)
+  
+  submissions  AssignmentSubmission[]
+
+  @@map("assignments")
+}
+
+model AssignmentSubmission {
+  id             String     @id @default(uuid())
+  assignmentId   String
+  assignment     Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  studentId      String
+  student        User       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  submissionText String
+  fileUrl        String?
+  score          Int?       // Null until graded by tutor
+  feedback       String?
+  status         String     @default("SUBMITTED") // "SUBMITTED", "GRADED"
+  createdAt      DateTime   @default(now())
+
+  @@map("assignment_submissions")
+}
+
+model Certificate {
+  id           String   @id @default(uuid())
+  studentId    String
+  student      User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  courseId     String
+  course       Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  credentialId String   @unique
+  issuedAt     DateTime @default(now())
+
+  @@map("certificates")
+}
+
+model Booking {
+  id        String        @id @default(uuid())
+  studentId String
+  student   User          @relation("StudentBookings", fields: [studentId], references: [id], onDelete: Cascade)
+  tutorId   String
+  tutor     TutorProfile  @relation("TutorBookings", fields: [tutorId], references: [id], onDelete: Cascade)
+  startTime DateTime
+  endTime   DateTime
+  status    String        @default("PENDING")
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  transactions Transaction[]
+  disputes     Dispute[]
+
+  @@map("bookings")
+}
+
+model Conversation {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  
+  participants Participant[]
+  messages     Message[]
+
+  @@map("conversations")
+}
+
+model Participant {
+  id             String       @id @default(uuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([conversationId, userId])
+  @@map("participants")
+}
+
+model Message {
+  id             String       @id @default(uuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderId       String
+  sender         User         @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  content        String
+  fileUrl        String?
+  fileName       String?
+  fileSize       String?
+  createdAt      DateTime     @default(now())
+
+  @@map("messages")
+}
+
+model Review {
+  id             String       @id @default(uuid())
+  studentId      String
+  student        User         @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  tutorProfileId String
+  tutorProfile   TutorProfile @relation(fields: [tutorProfileId], references: [id], onDelete: Cascade)
+  rating         Int          @default(5)
+  content        String
+  createdAt      DateTime     @default(now())
+
+  @@map("reviews")
+}
+
+model Favorite {
+  id             String       @id @default(uuid())
+  studentId      String
+  student        User         @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  tutorProfileId String
+  tutorProfile   TutorProfile @relation(fields: [tutorProfileId], references: [id], onDelete: Cascade)
+  createdAt      DateTime     @default(now())
+
+  @@unique([studentId, tutorProfileId])
+  @@map("favorites")
+}
+
+model TutorAvailability {
+  id             String       @id @default(uuid())
+  tutorProfileId String
+  tutorProfile   TutorProfile @relation(fields: [tutorProfileId], references: [id], onDelete: Cascade)
+  dayOfWeek      Int          // 0 = Sunday, 1 = Monday, 2 = Tuesday, etc.
+  slots          String       // Semicolon-separated ranges, e.g. "09:00-12:00;14:00-17:00"
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@unique([tutorProfileId, dayOfWeek])
+  @@map("tutor_availabilities")
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  content   String
+  type      String   @default("SYSTEM") // "SYSTEM", "BOOKING", "MESSAGE"
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@map("notifications")
+}
+
+model Transaction {
+  id                    String   @id @default(uuid())
+  userId                String
+  user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount                Decimal
+  currency              String   @default("USD")
+  status                String   @default("PENDING") // "PENDING", "COMPLETED", "FAILED", "REFUNDED"
+  type                  String   // "COURSE_PURCHASE", "TUTOR_SESSION", "SUBSCRIPTION"
+  paymentMethod         String   @default("STRIPE")
+  stripePaymentIntentId String?
+  courseId              String?
+  course                Course?  @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  bookingId             String?
+  booking               Booking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  invoice               Invoice?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@map("transactions")
+}
+
+model Subscription {
+  id                   String        @id @default(uuid())
+  userId               String
+  user                 User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tutorProfileId       String?
+  tutorProfile         TutorProfile? @relation(fields: [tutorProfileId], references: [id], onDelete: SetNull)
+  planType             String        // "FREE", "PRO_TUTOR", "ENTERPRISE"
+  status               String        // "ACTIVE", "CANCELED", "PAST_DUE", "INACTIVE"
+  stripeSubscriptionId String?
+  price                Decimal
+  currentPeriodStart   DateTime
+  currentPeriodEnd     DateTime
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
+
+  @@map("subscriptions")
+}
+
+model Payout {
+  id               String       @id @default(uuid())
+  tutorProfileId   String
+  tutorProfile     TutorProfile @relation(fields: [tutorProfileId], references: [id], onDelete: Cascade)
+  amount           Decimal
+  commission       Decimal      // 10-20% platform commission
+  netAmount        Decimal      // net to tutor after commission
+  status           String       @default("PENDING") // "PENDING", "COMPLETED", "FAILED"
+  stripeTransferId String?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  @@map("payouts")
+}
+
+model Invoice {
+  id            String      @id @default(uuid())
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactionId String      @unique
+  transaction   Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  invoiceNumber String      @unique
+  pdfUrl        String?
+  createdAt     DateTime    @default(now())
+
+  @@map("invoices")
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action     String   // e.g. "USER_BLOCK", "COURSE_MODERATE", "ROLE_CHANGE"
+  targetId   String?
+  targetType String?
+  details    String   // JSON string
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+
+  @@map("audit_logs")
+}
+
+model Dispute {
+  id           String      @id @default(uuid())
+  bookingId    String?
+  booking      Booking?    @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  studentId    String
+  student      User        @relation("StudentDisputes", fields: [studentId], references: [id], onDelete: Cascade)
+  tutorId      String
+  reason       String
+  details      String
+  status       String      @default("OPEN") // "OPEN", "RESOLVED", "REJECTED"
+  resolution   String?
+  resolvedById String?
+  resolvedBy   User?       @relation("ResolvedDisputes", references: [id], fields: [resolvedById], onDelete: SetNull)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  @@map("disputes")
+}
+
+

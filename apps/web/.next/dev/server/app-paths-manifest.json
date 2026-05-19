@@ -1,0 +1,17 @@
+{
+  "/(auth)/login/page": "app/(auth)/login/page.js",
+  "/(auth)/register/page": "app/(auth)/register/page.js",
+  "/(dashboard)/chat/page": "app/(dashboard)/chat/page.js",
+  "/(dashboard)/student/bookings/page": "app/(dashboard)/student/bookings/page.js",
+  "/(dashboard)/student/favorites/page": "app/(dashboard)/student/favorites/page.js",
+  "/(dashboard)/student/marketplace/page": "app/(dashboard)/student/marketplace/page.js",
+  "/(dashboard)/student/page": "app/(dashboard)/student/page.js",
+  "/(dashboard)/tutor/billing/page": "app/(dashboard)/tutor/billing/page.js",
+  "/(dashboard)/tutor/bookings/page": "app/(dashboard)/tutor/bookings/page.js",
+  "/(dashboard)/tutor/page": "app/(dashboard)/tutor/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/explore-courses/page": "app/explore-courses/page.js",
+  "/find-tutors/page": "app/find-tutors/page.js",
+  "/page": "app/page.js",
+  "/pricing/page": "app/pricing/page.js"
+}
