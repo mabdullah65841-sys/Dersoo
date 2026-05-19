@@ -18,7 +18,7 @@ export class JwtAuthGuard implements CanActivate {
       const payload = await this.jwtService.verifyAsync(token, {
         secret: process.env.JWT_SECRET || 'dersoo-super-secret-key-12345',
       });
-      request['user'] = payload;
+      request['user'] = { ...payload, id: payload.sub };
     } catch {
       throw new UnauthorizedException('Invalid or expired token');
     }
