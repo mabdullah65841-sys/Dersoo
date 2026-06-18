@@ -195,7 +195,7 @@ export default function AvatarUpload({
         setError('Network communication failed during avatar upload.');
       });
 
-      xhr.open('POST', 'http://localhost:4000/api/media/upload/avatar');
+      xhr.open('POST', `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/media/upload/avatar`);
       xhr.setRequestHeader('Authorization', `Bearer ${accessToken}`);
       xhr.send(formData);
 

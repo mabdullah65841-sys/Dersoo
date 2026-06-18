@@ -90,7 +90,7 @@ export default function TutorProfilePage() {
       if (!accessToken) return;
       setLoading(true);
       try {
-        const response = await fetch('http://localhost:4000/api/tutors/profile/me', {
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/tutors/profile/me`, {
           headers: {
             'Authorization': `Bearer ${accessToken}`,
           },
@@ -163,7 +163,7 @@ export default function TutorProfilePage() {
         portfolio: profile.portfolio.join(', '),
       };
 
-      const response = await fetch('http://localhost:4000/api/tutors/profile/me', {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/tutors/profile/me`, {
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${accessToken}`,

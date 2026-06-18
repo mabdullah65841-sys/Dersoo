@@ -125,7 +125,7 @@ export default function ChatPage() {
     if (!token) return;
 
     // Establish WebSocket Connection
-    const socket = io('http://localhost:4000', {
+    const socket = io((process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL.replace('/api/v1', '').replace('/api', '') : 'http://localhost:4000'), {
       auth: { token },
       transports: ['websocket'],
     });

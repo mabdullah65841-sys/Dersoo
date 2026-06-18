@@ -44,7 +44,7 @@ export default function StudentBookingsPage() {
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch('http://localhost:4000/api/bookings/student', {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/bookings/student`, {
         headers: {
           'Authorization': `Bearer ${accessToken}`,
         },
@@ -72,7 +72,7 @@ export default function StudentBookingsPage() {
     if (!confirm('Are you sure you want to cancel this booking session?')) return;
     setCancellingId(bookingId);
     try {
-      const response = await fetch(`http://localhost:4000/api/bookings/${bookingId}/status`, {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/bookings/${bookingId}/status`, {
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${accessToken}`,

@@ -155,7 +155,7 @@ export default function AdminDashboard() {
     if (!accessToken) return;
     setLoadingUsers(true);
     try {
-      const res = await fetch('http://localhost:4000/api/admin/users', {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/admin/users`, {
         headers: { 'Authorization': `Bearer ${accessToken}` },
       });
       const data = await res.json();
@@ -176,7 +176,7 @@ export default function AdminDashboard() {
     if (!accessToken) return;
     setLoadingCourses(true);
     try {
-      const res = await fetch('http://localhost:4000/api/admin/courses', {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/admin/courses`, {
         headers: { 'Authorization': `Bearer ${accessToken}` },
       });
       const data = await res.json();
@@ -197,7 +197,7 @@ export default function AdminDashboard() {
     if (!accessToken) return;
     setLoadingDisputes(true);
     try {
-      const res = await fetch('http://localhost:4000/api/admin/disputes', {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/admin/disputes`, {
         headers: { 'Authorization': `Bearer ${accessToken}` },
       });
       const data = await res.json();
@@ -218,7 +218,7 @@ export default function AdminDashboard() {
     if (!accessToken) return;
     setLoadingAudits(true);
     try {
-      const res = await fetch('http://localhost:4000/api/admin/audit-logs', {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/admin/audit-logs`, {
         headers: { 'Authorization': `Bearer ${accessToken}` },
       });
       const data = await res.json();
@@ -239,7 +239,7 @@ export default function AdminDashboard() {
     if (!accessToken) return;
     setLoadingMetrics(true);
     try {
-      const res = await fetch('http://localhost:4000/api/admin/security-metrics', {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/admin/security-metrics`, {
         headers: { 'Authorization': `Bearer ${accessToken}` },
       });
       const data = await res.json();
@@ -270,7 +270,7 @@ export default function AdminDashboard() {
     if (!accessToken) return;
     setActioningId(userId);
     try {
-      const res = await fetch(`http://localhost:4000/api/admin/users/${userId}/role`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/admin/users/${userId}/role`, {
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${accessToken}`,
@@ -295,7 +295,7 @@ export default function AdminDashboard() {
     setActioningId(userId);
     const newStatus = !currentStatus;
     try {
-      const res = await fetch(`http://localhost:4000/api/admin/users/${userId}/verify`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/admin/users/${userId}/verify`, {
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${accessToken}`,
@@ -318,7 +318,7 @@ export default function AdminDashboard() {
     if (!accessToken || !confirm('Are you absolutely sure you want to completely delete this user profile?')) return;
     setActioningId(userId);
     try {
-      const res = await fetch(`http://localhost:4000/api/admin/users/${userId}`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/admin/users/${userId}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${accessToken}` },
       });
@@ -338,7 +338,7 @@ export default function AdminDashboard() {
     if (!accessToken) return;
     setActioningId(courseId);
     try {
-      const res = await fetch(`http://localhost:4000/api/admin/courses/${courseId}/moderate`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/admin/courses/${courseId}/moderate`, {
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${accessToken}`,
@@ -361,7 +361,7 @@ export default function AdminDashboard() {
     if (!accessToken || !resolvingDisputeId || !resolutionText.trim()) return;
     setActioningId(resolvingDisputeId);
     try {
-      const res = await fetch(`http://localhost:4000/api/admin/disputes/${resolvingDisputeId}/resolve`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/admin/disputes/${resolvingDisputeId}/resolve`, {
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${accessToken}`,

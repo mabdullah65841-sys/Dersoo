@@ -146,7 +146,7 @@ export default function TutorDashboardPage() {
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch('http://localhost:4000/api/tutors/profile/me', {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/tutors/profile/me`, {
         headers: {
           'Authorization': `Bearer ${accessToken}`,
         },
@@ -216,7 +216,7 @@ export default function TutorDashboardPage() {
     setUpdateError(null);
 
     try {
-      const response = await fetch('http://localhost:4000/api/tutors/profile/me', {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/tutors/profile/me`, {
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${accessToken}`,

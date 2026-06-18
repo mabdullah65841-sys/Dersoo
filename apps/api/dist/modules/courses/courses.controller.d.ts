@@ -13,10 +13,9 @@ export declare class CoursesController {
                 };
             } & {
                 id: string;
+                bio: string | null;
                 createdAt: Date;
                 updatedAt: Date;
-                bio: string | null;
-                userId: string;
                 headline: string | null;
                 hourlyRate: import("@prisma/client/runtime/library").Decimal | null;
                 skills: string;
@@ -27,33 +26,34 @@ export declare class CoursesController {
                 rating: number;
                 reviewCount: number;
                 isApproved: boolean;
+                userId: string;
             };
             chapters: ({
                 lessons: {
                     id: string;
-                    title: string;
                     videoUrl: string | null;
+                    content: string | null;
+                    title: string;
                     sortOrder: number;
                     chapterId: string;
-                    content: string | null;
                 }[];
             } & {
                 id: string;
                 title: string;
-                courseId: string;
                 sortOrder: number;
+                courseId: string;
             })[];
         } & {
             id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            type: string;
             tutorId: string;
             title: string;
             description: string;
             price: import("@prisma/client/runtime/library").Decimal;
             isPublished: boolean;
-            type: string;
             imageUrl: string | null;
-            createdAt: Date;
-            updatedAt: Date;
         })[];
     }>;
     getMyEnrollments(req: any): Promise<{
@@ -66,10 +66,9 @@ export declare class CoursesController {
                     };
                 } & {
                     id: string;
+                    bio: string | null;
                     createdAt: Date;
                     updatedAt: Date;
-                    bio: string | null;
-                    userId: string;
                     headline: string | null;
                     hourlyRate: import("@prisma/client/runtime/library").Decimal | null;
                     skills: string;
@@ -80,40 +79,41 @@ export declare class CoursesController {
                     rating: number;
                     reviewCount: number;
                     isApproved: boolean;
+                    userId: string;
                 };
                 chapters: ({
                     lessons: {
                         id: string;
-                        title: string;
                         videoUrl: string | null;
+                        content: string | null;
+                        title: string;
                         sortOrder: number;
                         chapterId: string;
-                        content: string | null;
                     }[];
                 } & {
                     id: string;
                     title: string;
-                    courseId: string;
                     sortOrder: number;
+                    courseId: string;
                 })[];
             } & {
                 id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                type: string;
                 tutorId: string;
                 title: string;
                 description: string;
                 price: import("@prisma/client/runtime/library").Decimal;
                 isPublished: boolean;
-                type: string;
                 imageUrl: string | null;
-                createdAt: Date;
-                updatedAt: Date;
             };
         } & {
             id: string;
             createdAt: Date;
             updatedAt: Date;
-            courseId: string;
             studentId: string;
+            courseId: string;
             progress: number;
             completed: boolean;
         })[];
@@ -129,10 +129,9 @@ export declare class CoursesController {
                     };
                 } & {
                     id: string;
+                    bio: string | null;
                     createdAt: Date;
                     updatedAt: Date;
-                    bio: string | null;
-                    userId: string;
                     headline: string | null;
                     hourlyRate: import("@prisma/client/runtime/library").Decimal | null;
                     skills: string;
@@ -143,12 +142,13 @@ export declare class CoursesController {
                     rating: number;
                     reviewCount: number;
                     isApproved: boolean;
+                    userId: string;
                 };
             };
         } & {
             id: string;
-            courseId: string;
             studentId: string;
+            courseId: string;
             credentialId: string;
             issuedAt: Date;
         })[];
@@ -164,10 +164,9 @@ export declare class CoursesController {
                     };
                 } & {
                     id: string;
+                    bio: string | null;
                     createdAt: Date;
                     updatedAt: Date;
-                    bio: string | null;
-                    userId: string;
                     headline: string | null;
                     hourlyRate: import("@prisma/client/runtime/library").Decimal | null;
                     skills: string;
@@ -178,6 +177,7 @@ export declare class CoursesController {
                     rating: number;
                     reviewCount: number;
                     isApproved: boolean;
+                    userId: string;
                 };
             };
             student: {
@@ -186,8 +186,8 @@ export declare class CoursesController {
             };
         } & {
             id: string;
-            courseId: string;
             studentId: string;
+            courseId: string;
             credentialId: string;
             issuedAt: Date;
         };
@@ -202,10 +202,9 @@ export declare class CoursesController {
                 };
             } & {
                 id: string;
+                bio: string | null;
                 createdAt: Date;
                 updatedAt: Date;
-                bio: string | null;
-                userId: string;
                 headline: string | null;
                 hourlyRate: import("@prisma/client/runtime/library").Decimal | null;
                 skills: string;
@@ -216,37 +215,38 @@ export declare class CoursesController {
                 rating: number;
                 reviewCount: number;
                 isApproved: boolean;
+                userId: string;
             };
             chapters: ({
                 lessons: ({
                     resources: {
                         id: string;
                         title: string;
-                        lessonId: string;
                         fileUrl: string;
                         fileSize: string;
+                        lessonId: string;
                     }[];
                 } & {
                     id: string;
-                    title: string;
                     videoUrl: string | null;
+                    content: string | null;
+                    title: string;
                     sortOrder: number;
                     chapterId: string;
-                    content: string | null;
                 })[];
             } & {
                 id: string;
                 title: string;
-                courseId: string;
                 sortOrder: number;
+                courseId: string;
             })[];
             quizzes: ({
                 questions: {
                     id: string;
-                    quizId: string;
                     questionText: string;
                     options: string;
                     correctOptionIndex: number;
+                    quizId: string;
                 }[];
             } & {
                 id: string;
@@ -258,21 +258,21 @@ export declare class CoursesController {
                 id: string;
                 title: string;
                 description: string;
-                courseId: string;
                 instructions: string | null;
                 maxScore: number;
+                courseId: string;
             }[];
         } & {
             id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            type: string;
             tutorId: string;
             title: string;
             description: string;
             price: import("@prisma/client/runtime/library").Decimal;
             isPublished: boolean;
-            type: string;
             imageUrl: string | null;
-            createdAt: Date;
-            updatedAt: Date;
         };
     }>;
     createCourse(req: any, dto: CreateCourseDto): Promise<{
@@ -285,10 +285,9 @@ export declare class CoursesController {
                 };
             } & {
                 id: string;
+                bio: string | null;
                 createdAt: Date;
                 updatedAt: Date;
-                bio: string | null;
-                userId: string;
                 headline: string | null;
                 hourlyRate: import("@prisma/client/runtime/library").Decimal | null;
                 skills: string;
@@ -299,18 +298,19 @@ export declare class CoursesController {
                 rating: number;
                 reviewCount: number;
                 isApproved: boolean;
+                userId: string;
             };
         } & {
             id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            type: string;
             tutorId: string;
             title: string;
             description: string;
             price: import("@prisma/client/runtime/library").Decimal;
             isPublished: boolean;
-            type: string;
             imageUrl: string | null;
-            createdAt: Date;
-            updatedAt: Date;
         };
         message: string;
     }>;
@@ -318,15 +318,15 @@ export declare class CoursesController {
         success: boolean;
         data: {
             id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            type: string;
             tutorId: string;
             title: string;
             description: string;
             price: import("@prisma/client/runtime/library").Decimal;
             isPublished: boolean;
-            type: string;
             imageUrl: string | null;
-            createdAt: Date;
-            updatedAt: Date;
         };
         message: string;
     }>;
@@ -339,8 +339,8 @@ export declare class CoursesController {
         data: {
             id: string;
             title: string;
-            courseId: string;
             sortOrder: number;
+            courseId: string;
         };
         message: string;
     }>;
@@ -348,11 +348,11 @@ export declare class CoursesController {
         success: boolean;
         data: {
             id: string;
-            title: string;
             videoUrl: string | null;
+            content: string | null;
+            title: string;
             sortOrder: number;
             chapterId: string;
-            content: string | null;
         };
         message: string;
     }>;
@@ -362,8 +362,8 @@ export declare class CoursesController {
             id: string;
             createdAt: Date;
             updatedAt: Date;
-            courseId: string;
             studentId: string;
+            courseId: string;
             progress: number;
             completed: boolean;
         };
@@ -378,8 +378,8 @@ export declare class CoursesController {
                 id: string;
                 createdAt: Date;
                 updatedAt: Date;
-                courseId: string;
                 studentId: string;
+                courseId: string;
                 progress: number;
                 completed: boolean;
             };
@@ -446,8 +446,8 @@ export declare class CoursesController {
         data: {
             id: string;
             title: string;
-            courseId: string;
             sortOrder: number;
+            courseId: string;
         };
         message: string;
     }>;
@@ -463,11 +463,11 @@ export declare class CoursesController {
         success: boolean;
         data: {
             id: string;
-            title: string;
             videoUrl: string | null;
+            content: string | null;
+            title: string;
             sortOrder: number;
             chapterId: string;
-            content: string | null;
         };
         message: string;
     }>;
@@ -484,9 +484,9 @@ export declare class CoursesController {
         data: {
             id: string;
             title: string;
-            lessonId: string;
             fileUrl: string;
             fileSize: string;
+            lessonId: string;
         };
         message: string;
     }>;
@@ -503,10 +503,10 @@ export declare class CoursesController {
         data: {
             questions: {
                 id: string;
-                quizId: string;
                 questionText: string;
                 options: string;
                 correctOptionIndex: number;
+                quizId: string;
             }[];
         } & {
             id: string;
@@ -530,9 +530,9 @@ export declare class CoursesController {
             id: string;
             title: string;
             description: string;
-            courseId: string;
             instructions: string | null;
             maxScore: number;
+            courseId: string;
         };
         message: string;
     }>;

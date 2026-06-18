@@ -62,7 +62,7 @@ export default function TutorBookingsPage() {
     setError(null);
     try {
       // 1. Fetch bookings
-      const bookingsResponse = await fetch('http://localhost:4000/api/bookings/tutor', {
+      const bookingsResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/bookings/tutor`, {
         headers: {
           'Authorization': `Bearer ${accessToken}`,
         },
@@ -75,7 +75,7 @@ export default function TutorBookingsPage() {
       }
 
       // 2. Fetch profile to populate availabilities
-      const profileResponse = await fetch('http://localhost:4000/api/tutors/profile/me', {
+      const profileResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/tutors/profile/me`, {
         headers: {
           'Authorization': `Bearer ${accessToken}`,
         },
@@ -115,7 +115,7 @@ export default function TutorBookingsPage() {
   const handleUpdateStatus = async (bookingId: string, status: 'APPROVED' | 'REJECTED' | 'CANCELLED') => {
     setUpdatingId(bookingId);
     try {
-      const response = await fetch(`http://localhost:4000/api/bookings/${bookingId}/status`, {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/bookings/${bookingId}/status`, {
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${accessToken}`,
@@ -151,7 +151,7 @@ export default function TutorBookingsPage() {
           slots: value.slots.trim(),
         }));
 
-      const response = await fetch('http://localhost:4000/api/bookings/availability', {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/bookings/availability`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${accessToken}`,

@@ -10,10 +10,11 @@ import {
   Eye,
   EyeOff,
   User as UserIcon,
-  PenTool,
+  GraduationCap,
   Loader2,
   AlertCircle,
   Star,
+  CheckCircle2,
 } from 'lucide-react';
 import Link from 'next/link';
 import { Logo } from '../../../components/ui/Logo';
@@ -67,7 +68,7 @@ function RegisterForm() {
     setSubmitting(true);
 
     try {
-      const response = await fetch('http://localhost:4000/api/auth/register', {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/auth/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
@@ -146,7 +147,7 @@ function RegisterForm() {
               />
               <div>
                 <div className="text-sm font-bold text-white">Dr. Sarah Jenkins</div>
-                <div className="text-xs text-slate-400 font-medium mt-0.5">Global Curriculum Director, Tech-Ed Creator</div>
+                <div className="text-xs text-slate-400 font-medium mt-0.5">Global Curriculum Director, Tech-Ed Tutor</div>
               </div>
             </div>
           </div>
@@ -188,7 +189,7 @@ function RegisterForm() {
               Join the Future of Education
             </h1>
             <p className="mt-2 text-sm text-slate-500 font-medium leading-relaxed">
-              Start your journey as a student or creator today.
+              Start your journey as a student or tutor today.
             </p>
           </div>
 
@@ -197,33 +198,43 @@ function RegisterForm() {
             <button
               type="button"
               onClick={() => setValue('role', UserRole.STUDENT)}
-              className={`flex flex-col items-start p-4 border rounded-2xl transition-all duration-205 text-left cursor-pointer active:scale-98 ${
+              className={`relative flex flex-col items-start p-5 border-2 rounded-2xl transition-all duration-200 text-left cursor-pointer active:scale-98 ${
                 isStudent
-                  ? 'border-slate-900 bg-slate-50/50 shadow-xs'
-                  : 'border-slate-200 bg-white hover:border-slate-300'
+                  ? 'border-emerald-600 bg-emerald-50/30 shadow-sm'
+                  : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
               }`}
             >
-              <div className={`p-2 rounded-xl mb-3 ${isStudent ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'}`}>
-                <UserIcon className="w-4 h-4" />
+              {isStudent && (
+                <div className="absolute top-4 right-4 text-emerald-600">
+                  <CheckCircle2 className="w-5 h-5 fill-emerald-100" />
+                </div>
+              )}
+              <div className={`p-2.5 rounded-xl mb-3 transition-colors ${isStudent ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'bg-slate-100 text-slate-500'}`}>
+                <UserIcon className="w-5 h-5" />
               </div>
-              <span className="text-xs font-bold text-slate-900">I am a Student</span>
-              <span className="text-[10px] text-slate-400 font-medium mt-1">Access courses & mentors</span>
+              <span className={`text-sm font-bold ${isStudent ? 'text-emerald-950' : 'text-slate-700'}`}>Student</span>
+              <span className="text-xs text-slate-500 font-medium mt-1 leading-relaxed">Enroll in courses and find mentors</span>
             </button>
 
             <button
               type="button"
               onClick={() => setValue('role', UserRole.TUTOR)}
-              className={`flex flex-col items-start p-4 border rounded-2xl transition-all duration-205 text-left cursor-pointer active:scale-98 ${
+              className={`relative flex flex-col items-start p-5 border-2 rounded-2xl transition-all duration-200 text-left cursor-pointer active:scale-98 ${
                 isTutor
-                  ? 'border-slate-900 bg-slate-50/50 shadow-xs'
-                  : 'border-slate-200 bg-white hover:border-slate-300'
+                  ? 'border-indigo-600 bg-indigo-50/30 shadow-sm'
+                  : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
               }`}
             >
-              <div className={`p-2 rounded-xl mb-3 ${isTutor ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'}`}>
-                <PenTool className="w-4 h-4" />
+              {isTutor && (
+                <div className="absolute top-4 right-4 text-indigo-600">
+                  <CheckCircle2 className="w-5 h-5 fill-indigo-100" />
+                </div>
+              )}
+              <div className={`p-2.5 rounded-xl mb-3 transition-colors ${isTutor ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20' : 'bg-slate-100 text-slate-500'}`}>
+                <GraduationCap className="w-5 h-5" />
               </div>
-              <span className="text-xs font-bold text-slate-900">I am a Creator</span>
-              <span className="text-[10px] text-slate-400 font-medium mt-1">Share knowledge & earn</span>
+              <span className={`text-sm font-bold ${isTutor ? 'text-indigo-950' : 'text-slate-700'}`}>Tutor</span>
+              <span className="text-xs text-slate-500 font-medium mt-1 leading-relaxed">Create courses and host live sessions</span>
             </button>
           </div>
 

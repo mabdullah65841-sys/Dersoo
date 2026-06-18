@@ -95,7 +95,7 @@ export default function TutorPublicProfile({ params }: { params: Promise<{ id: s
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch(`http://localhost:4000/api/tutors/${tutorId}`, {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/tutors/${tutorId}`, {
         headers: {
           'Authorization': `Bearer ${accessToken}`,
         },
@@ -106,7 +106,7 @@ export default function TutorPublicProfile({ params }: { params: Promise<{ id: s
         
         // Fetch tutor's availability as well!
         try {
-          const avResponse = await fetch(`http://localhost:4000/api/bookings/availability/${result.data.id}`, {
+          const avResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/bookings/availability/${result.data.id}`, {
             headers: {
               'Authorization': `Bearer ${accessToken}`,
             },
@@ -138,7 +138,7 @@ export default function TutorPublicProfile({ params }: { params: Promise<{ id: s
   const handleToggleFavorite = async () => {
     if (!tutor || !accessToken) return;
     try {
-      const response = await fetch(`http://localhost:4000/api/tutors/${tutor.id}/favorite`, {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/tutors/${tutor.id}/favorite`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${accessToken}`,
@@ -170,7 +170,7 @@ export default function TutorPublicProfile({ params }: { params: Promise<{ id: s
     setReviewError(null);
 
     try {
-      const response = await fetch(`http://localhost:4000/api/tutors/${tutor.id}/reviews`, {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/tutors/${tutor.id}/reviews`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${accessToken}`,
@@ -209,7 +209,7 @@ export default function TutorPublicProfile({ params }: { params: Promise<{ id: s
       const start = new Date(bookingDate);
       const end = new Date(start.getTime() + parseInt(bookingDuration) * 60 * 1000);
       
-      const response = await fetch(`http://localhost:4000/api/bookings`, {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/bookings`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${accessToken}`,

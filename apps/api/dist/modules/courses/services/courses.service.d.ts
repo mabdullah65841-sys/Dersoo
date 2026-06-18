@@ -6,16 +6,15 @@ export declare class CoursesService {
     createCourse(tutorUserId: string, dto: CreateCourseDto): Promise<{
         tutor: {
             user: {
-                name: string;
                 email: string;
+                name: string;
             };
         } & {
             id: string;
+            bio: string | null;
             createdAt: Date;
             updatedAt: Date;
-            userId: string;
             headline: string | null;
-            bio: string | null;
             hourlyRate: import("@prisma/client/runtime/library").Decimal | null;
             skills: string;
             languages: string;
@@ -25,32 +24,32 @@ export declare class CoursesService {
             rating: number;
             reviewCount: number;
             isApproved: boolean;
+            userId: string;
         };
     } & {
         id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        type: string;
+        tutorId: string;
         title: string;
         description: string;
         price: import("@prisma/client/runtime/library").Decimal;
         isPublished: boolean;
-        type: string;
         imageUrl: string | null;
-        createdAt: Date;
-        updatedAt: Date;
-        tutorId: string;
     }>;
     findAll(tutorId?: string, publishedOnly?: boolean, search?: string): Promise<({
         tutor: {
             user: {
-                name: string;
                 email: string;
+                name: string;
             };
         } & {
             id: string;
+            bio: string | null;
             createdAt: Date;
             updatedAt: Date;
-            userId: string;
             headline: string | null;
-            bio: string | null;
             hourlyRate: import("@prisma/client/runtime/library").Decimal | null;
             skills: string;
             languages: string;
@@ -60,47 +59,47 @@ export declare class CoursesService {
             rating: number;
             reviewCount: number;
             isApproved: boolean;
+            userId: string;
         };
         chapters: ({
             lessons: {
                 id: string;
-                title: string;
                 videoUrl: string | null;
+                content: string | null;
+                title: string;
                 sortOrder: number;
                 chapterId: string;
-                content: string | null;
             }[];
         } & {
             id: string;
             title: string;
-            courseId: string;
             sortOrder: number;
+            courseId: string;
         })[];
     } & {
         id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        type: string;
+        tutorId: string;
         title: string;
         description: string;
         price: import("@prisma/client/runtime/library").Decimal;
         isPublished: boolean;
-        type: string;
         imageUrl: string | null;
-        createdAt: Date;
-        updatedAt: Date;
-        tutorId: string;
     })[]>;
     findOne(id: string): Promise<{
         tutor: {
             user: {
-                name: string;
                 email: string;
+                name: string;
             };
         } & {
             id: string;
+            bio: string | null;
             createdAt: Date;
             updatedAt: Date;
-            userId: string;
             headline: string | null;
-            bio: string | null;
             hourlyRate: import("@prisma/client/runtime/library").Decimal | null;
             skills: string;
             languages: string;
@@ -110,37 +109,38 @@ export declare class CoursesService {
             rating: number;
             reviewCount: number;
             isApproved: boolean;
+            userId: string;
         };
         chapters: ({
             lessons: ({
                 resources: {
                     id: string;
                     title: string;
-                    lessonId: string;
                     fileUrl: string;
                     fileSize: string;
+                    lessonId: string;
                 }[];
             } & {
                 id: string;
-                title: string;
                 videoUrl: string | null;
+                content: string | null;
+                title: string;
                 sortOrder: number;
                 chapterId: string;
-                content: string | null;
             })[];
         } & {
             id: string;
             title: string;
-            courseId: string;
             sortOrder: number;
+            courseId: string;
         })[];
         quizzes: ({
             questions: {
                 id: string;
-                quizId: string;
                 questionText: string;
                 options: string;
                 correctOptionIndex: number;
+                quizId: string;
             }[];
         } & {
             id: string;
@@ -152,33 +152,33 @@ export declare class CoursesService {
             id: string;
             title: string;
             description: string;
-            courseId: string;
             instructions: string | null;
             maxScore: number;
+            courseId: string;
         }[];
     } & {
         id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        type: string;
+        tutorId: string;
         title: string;
         description: string;
         price: import("@prisma/client/runtime/library").Decimal;
         isPublished: boolean;
-        type: string;
         imageUrl: string | null;
-        createdAt: Date;
-        updatedAt: Date;
-        tutorId: string;
     }>;
     updateCourse(id: string, tutorUserId: string, dto: UpdateCourseDto): Promise<{
         id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        type: string;
+        tutorId: string;
         title: string;
         description: string;
         price: import("@prisma/client/runtime/library").Decimal;
         isPublished: boolean;
-        type: string;
         imageUrl: string | null;
-        createdAt: Date;
-        updatedAt: Date;
-        tutorId: string;
     }>;
     deleteCourse(id: string, tutorUserId: string): Promise<{
         success: boolean;
@@ -187,23 +187,23 @@ export declare class CoursesService {
     createChapter(courseId: string, tutorUserId: string, dto: CreateChapterDto): Promise<{
         id: string;
         title: string;
-        courseId: string;
         sortOrder: number;
+        courseId: string;
     }>;
     createLesson(chapterId: string, tutorUserId: string, dto: CreateLessonDto): Promise<{
         id: string;
-        title: string;
         videoUrl: string | null;
+        content: string | null;
+        title: string;
         sortOrder: number;
         chapterId: string;
-        content: string | null;
     }>;
     enrollStudent(courseId: string, studentUserId: string): Promise<{
         id: string;
         createdAt: Date;
         updatedAt: Date;
-        courseId: string;
         studentId: string;
+        courseId: string;
         progress: number;
         completed: boolean;
     }>;
@@ -215,11 +215,10 @@ export declare class CoursesService {
                 };
             } & {
                 id: string;
+                bio: string | null;
                 createdAt: Date;
                 updatedAt: Date;
-                userId: string;
                 headline: string | null;
-                bio: string | null;
                 hourlyRate: import("@prisma/client/runtime/library").Decimal | null;
                 skills: string;
                 languages: string;
@@ -229,40 +228,41 @@ export declare class CoursesService {
                 rating: number;
                 reviewCount: number;
                 isApproved: boolean;
+                userId: string;
             };
             chapters: ({
                 lessons: {
                     id: string;
-                    title: string;
                     videoUrl: string | null;
+                    content: string | null;
+                    title: string;
                     sortOrder: number;
                     chapterId: string;
-                    content: string | null;
                 }[];
             } & {
                 id: string;
                 title: string;
-                courseId: string;
                 sortOrder: number;
+                courseId: string;
             })[];
         } & {
             id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            type: string;
+            tutorId: string;
             title: string;
             description: string;
             price: import("@prisma/client/runtime/library").Decimal;
             isPublished: boolean;
-            type: string;
             imageUrl: string | null;
-            createdAt: Date;
-            updatedAt: Date;
-            tutorId: string;
         };
     } & {
         id: string;
         createdAt: Date;
         updatedAt: Date;
-        courseId: string;
         studentId: string;
+        courseId: string;
         progress: number;
         completed: boolean;
     })[]>;
@@ -271,8 +271,8 @@ export declare class CoursesService {
             id: string;
             createdAt: Date;
             updatedAt: Date;
-            courseId: string;
             studentId: string;
+            courseId: string;
             progress: number;
             completed: boolean;
         };
@@ -282,8 +282,8 @@ export declare class CoursesService {
         submission: {
             id: string;
             createdAt: Date;
-            quizId: string;
             studentId: string;
+            quizId: string;
             score: number;
             passed: boolean;
         };
@@ -293,8 +293,8 @@ export declare class CoursesService {
     submitAssignment(assignmentId: string, studentUserId: string, submissionText: string, fileUrl?: string): Promise<{
         id: string;
         createdAt: Date;
-        fileUrl: string | null;
         studentId: string;
+        fileUrl: string | null;
         score: number | null;
         submissionText: string;
         feedback: string | null;
@@ -304,8 +304,8 @@ export declare class CoursesService {
     gradeAssignment(submissionId: string, tutorUserId: string, score: number, feedback?: string): Promise<{
         id: string;
         createdAt: Date;
-        fileUrl: string | null;
         studentId: string;
+        fileUrl: string | null;
         score: number | null;
         submissionText: string;
         feedback: string | null;
@@ -321,11 +321,10 @@ export declare class CoursesService {
                 };
             } & {
                 id: string;
+                bio: string | null;
                 createdAt: Date;
                 updatedAt: Date;
-                userId: string;
                 headline: string | null;
-                bio: string | null;
                 hourlyRate: import("@prisma/client/runtime/library").Decimal | null;
                 skills: string;
                 languages: string;
@@ -335,12 +334,13 @@ export declare class CoursesService {
                 rating: number;
                 reviewCount: number;
                 isApproved: boolean;
+                userId: string;
             };
         };
     } & {
         id: string;
-        courseId: string;
         studentId: string;
+        courseId: string;
         credentialId: string;
         issuedAt: Date;
     })[]>;
@@ -353,11 +353,10 @@ export declare class CoursesService {
                 };
             } & {
                 id: string;
+                bio: string | null;
                 createdAt: Date;
                 updatedAt: Date;
-                userId: string;
                 headline: string | null;
-                bio: string | null;
                 hourlyRate: import("@prisma/client/runtime/library").Decimal | null;
                 skills: string;
                 languages: string;
@@ -367,24 +366,25 @@ export declare class CoursesService {
                 rating: number;
                 reviewCount: number;
                 isApproved: boolean;
+                userId: string;
             };
         };
         student: {
-            name: string;
             email: string;
+            name: string;
         };
     } & {
         id: string;
-        courseId: string;
         studentId: string;
+        courseId: string;
         credentialId: string;
         issuedAt: Date;
     }>;
     updateChapter(chapterId: string, tutorUserId: string, dto: UpdateChapterDto): Promise<{
         id: string;
         title: string;
-        courseId: string;
         sortOrder: number;
+        courseId: string;
     }>;
     deleteChapter(chapterId: string, tutorUserId: string): Promise<{
         success: boolean;
@@ -392,11 +392,11 @@ export declare class CoursesService {
     }>;
     updateLesson(lessonId: string, tutorUserId: string, dto: UpdateLessonDto): Promise<{
         id: string;
-        title: string;
         videoUrl: string | null;
+        content: string | null;
+        title: string;
         sortOrder: number;
         chapterId: string;
-        content: string | null;
     }>;
     deleteLesson(lessonId: string, tutorUserId: string): Promise<{
         success: boolean;
@@ -405,9 +405,9 @@ export declare class CoursesService {
     createResource(lessonId: string, tutorUserId: string, dto: CreateResourceDto): Promise<{
         id: string;
         title: string;
-        lessonId: string;
         fileUrl: string;
         fileSize: string;
+        lessonId: string;
     }>;
     deleteResource(resourceId: string, tutorUserId: string): Promise<{
         success: boolean;
@@ -416,10 +416,10 @@ export declare class CoursesService {
     createQuiz(courseId: string, tutorUserId: string, dto: CreateQuizDto): Promise<{
         questions: {
             id: string;
-            quizId: string;
             questionText: string;
             options: string;
             correctOptionIndex: number;
+            quizId: string;
         }[];
     } & {
         id: string;
@@ -435,9 +435,9 @@ export declare class CoursesService {
         id: string;
         title: string;
         description: string;
-        courseId: string;
         instructions: string | null;
         maxScore: number;
+        courseId: string;
     }>;
     deleteAssignment(assignmentId: string, tutorUserId: string): Promise<{
         success: boolean;

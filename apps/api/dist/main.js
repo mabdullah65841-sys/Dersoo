@@ -8,6 +8,10 @@ const http_exception_filter_1 = require("./common/filters/http-exception.filter"
 async function bootstrap() {
     const app = await core_1.NestFactory.create(app_module_1.AppModule);
     app.setGlobalPrefix('api');
+    app.enableVersioning({
+        type: common_1.VersioningType.URI,
+        defaultVersion: '1',
+    });
     app.enableCors({
         origin: true,
         credentials: true,
@@ -20,7 +24,7 @@ async function bootstrap() {
     app.useGlobalInterceptors(new transform_interceptor_1.TransformInterceptor());
     app.useGlobalFilters(new http_exception_filter_1.HttpExceptionFilter());
     const port = process.env.PORT || 4000;
-    await app.listen(port);
+    await app.listen(port, '0.0.0.0');
     console.log(`🚀 DERSOO Core API is running successfully on: http://localhost:${port}/api`);
 }
 bootstrap();

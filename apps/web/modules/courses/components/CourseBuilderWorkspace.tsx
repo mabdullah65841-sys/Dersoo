@@ -533,9 +533,9 @@ export default function CourseBuilderWorkspace({ courseId, onClose }: CourseBuil
   // Real-Time Steps & Validation Checklist Categories
   const validateChecklist = {
     // 1. Details & Metadata
-    hasTitle: title.length >= 5 && title !== 'Untitled Course Draft',
-    hasSubtitle: subtitle.length >= 10,
-    hasDescription: descriptionText.length >= 20,
+    hasTitle: (title || '').length >= 5 && title !== 'Untitled Course Draft',
+    hasSubtitle: (subtitle || '').length >= 10,
+    hasDescription: (descriptionText || '').length >= 20,
     hasCategory: !!category && !!level,
     // 2. Course Assets
     hasThumbnail: !!imageUrl,

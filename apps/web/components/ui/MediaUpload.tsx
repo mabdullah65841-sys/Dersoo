@@ -133,7 +133,7 @@ export default function MediaUpload({
       setError('Network communication error occurred during upload.');
     });
 
-    xhr.open('POST', 'http://localhost:4000/api/media/upload/video');
+    xhr.open('POST', `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/media/upload/video`);
     xhr.setRequestHeader('Authorization', `Bearer ${accessToken}`);
     xhr.send(formData);
   };

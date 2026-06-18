@@ -1,0 +1,15 @@
+[build]
+  # Set the base directory to the Next.js app
+  base = "apps/web"
+  # The build command to run inside the base directory
+  command = "npm run build"
+  # The directory containing the build output
+  publish = ".next"
+
+# Optional: You can specify environment variables here, but for security,
+# it's better to add them directly in the Netlify UI (e.g. NEXT_PUBLIC_API_URL).
+[build.environment]
+  NODE_VERSION = "20"
+  NPM_FLAGS = "--legacy-peer-deps"
+
+

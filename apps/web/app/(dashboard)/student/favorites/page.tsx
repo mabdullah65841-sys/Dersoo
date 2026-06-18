@@ -34,7 +34,7 @@ export default function StudentFavorites() {
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch('http://localhost:4000/api/tutors/favorites', {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/tutors/favorites`, {
         headers: {
           'Authorization': `Bearer ${accessToken}`,
         },
@@ -63,7 +63,7 @@ export default function StudentFavorites() {
   const handleRemoveFavorite = async (tutorId: string) => {
     if (!accessToken) return;
     try {
-      const response = await fetch(`http://localhost:4000/api/tutors/${tutorId}/favorite`, {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/tutors/${tutorId}/favorite`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${accessToken}`,

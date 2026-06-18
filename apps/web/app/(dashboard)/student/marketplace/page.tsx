@@ -53,7 +53,7 @@ export default function StudentMarketplace() {
       if (maxPrice) params.append('maxPrice', maxPrice);
       params.append('approvedOnly', approvedOnly ? 'true' : 'false');
 
-      const response = await fetch(`http://localhost:4000/api/tutors?${params.toString()}`, {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/tutors?${params.toString()}`, {
         headers: {
           'Authorization': `Bearer ${accessToken}`,
         },
@@ -75,7 +75,7 @@ export default function StudentMarketplace() {
   const fetchFavorites = async () => {
     if (!accessToken) return;
     try {
-      const response = await fetch('http://localhost:4000/api/tutors/favorites', {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/tutors/favorites`, {
         headers: {
           'Authorization': `Bearer ${accessToken}`,
         },
@@ -116,7 +116,7 @@ export default function StudentMarketplace() {
     if (maxPrice) params.append('maxPrice', maxPrice);
     params.append('approvedOnly', approvedOnly ? 'true' : 'false');
 
-    fetch(`http://localhost:4000/api/tutors?${params.toString()}`, {
+    fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/tutors?${params.toString()}`, {
       headers: {
         'Authorization': `Bearer ${accessToken}`,
       },
@@ -133,7 +133,7 @@ export default function StudentMarketplace() {
   const handleToggleFavorite = async (tutorId: string) => {
     if (!accessToken) return;
     try {
-      const response = await fetch(`http://localhost:4000/api/tutors/${tutorId}/favorite`, {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1'}/tutors/${tutorId}/favorite`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${accessToken}`,

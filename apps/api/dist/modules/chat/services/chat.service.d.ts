@@ -59,10 +59,10 @@ export declare class ChatService {
             createdAt: Date;
             content: string;
             fileUrl: string | null;
+            fileSize: string | null;
             conversationId: string;
             senderId: string;
             fileName: string | null;
-            fileSize: string | null;
         })[];
     } & {
         id: string;
@@ -80,10 +80,10 @@ export declare class ChatService {
         createdAt: Date;
         content: string;
         fileUrl: string | null;
+        fileSize: string | null;
         conversationId: string;
         senderId: string;
         fileName: string | null;
-        fileSize: string | null;
     })[]>;
     sendMessage(conversationId: string, senderId: string, content: string, fileData?: {
         fileUrl?: string;
@@ -101,9 +101,9 @@ export declare class ChatService {
         createdAt: Date;
         content: string;
         fileUrl: string | null;
+        fileSize: string | null;
         conversationId: string;
         senderId: string;
         fileName: string | null;
-        fileSize: string | null;
     }>;
 }

@@ -45,10 +45,10 @@ export declare class ChatController {
             createdAt: Date;
             content: string;
             fileUrl: string | null;
+            fileSize: string | null;
             conversationId: string;
             senderId: string;
             fileName: string | null;
-            fileSize: string | null;
         })[];
     } & {
         id: string;
@@ -66,10 +66,10 @@ export declare class ChatController {
         createdAt: Date;
         content: string;
         fileUrl: string | null;
+        fileSize: string | null;
         conversationId: string;
         senderId: string;
         fileName: string | null;
-        fileSize: string | null;
     })[]>;
     sendMessage(req: any, id: string, sendMessageDto: SendMessageDto): Promise<{
         sender: {
@@ -83,10 +83,10 @@ export declare class ChatController {
         createdAt: Date;
         content: string;
         fileUrl: string | null;
+        fileSize: string | null;
         conversationId: string;
         senderId: string;
         fileName: string | null;
-        fileSize: string | null;
     }>;
     uploadFile(file: any): Promise<{
         success: boolean;
